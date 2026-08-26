@@ -1,0 +1,419 @@
+/* ============================================================
+   TOKENS — identidade visual "livro-razão / terminal financeiro"
+   ============================================================ */
+:root {
+  --ink: #0B1220;
+  --panel: #121B2E;
+  --panel-raised: #17223A;
+  --text: #EDE9E0;
+  --muted: #8B94A8;
+  --gold: #C9A227;
+  --gold-dim: #8A7226;
+  --green: #4E9A6A;
+  --red: #B85C4A;
+  --hairline: rgba(237, 233, 224, 0.12);
+
+  --fonte-display: 'Fraunces', serif;
+  --fonte-corpo: 'Inter', system-ui, sans-serif;
+  --fonte-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--fonte-corpo);
+  min-height: 100vh;
+}
+
+.oculto { display: none !important; }
+
+.rotulo {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   TELA DE LOGIN
+   ============================================================ */
+.tela-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(201, 162, 39, 0.08), transparent 45%),
+    var(--ink);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  text-align: left;
+  animation: subir 0.6s ease both;
+}
+
+.login-eyebrow {
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.login-titulo {
+  font-family: var(--fonte-display);
+  font-weight: 500;
+  font-size: 2.1rem;
+  line-height: 1.25;
+  margin: 14px 0 30px;
+  color: var(--text);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-input {
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 16px 18px;
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.login-input::placeholder { color: var(--muted); }
+.login-input:focus { border-color: var(--gold); }
+.login-input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.login-botao {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 4px;
+  padding: 15px 18px;
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.login-botao:hover { opacity: 0.9; }
+.login-botao:active { transform: scale(0.98); }
+.login-botao:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.login-erro {
+  min-height: 1.2em;
+  margin: 10px 2px 0;
+  font-size: 0.85rem;
+  color: var(--red);
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   FITA DE COTAÇÃO (ticker) — elemento de assinatura
+   ============================================================ */
+.ticker-fita {
+  background: var(--panel-raised);
+  border-bottom: 1px solid var(--hairline);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 9px 0;
+}
+
+.ticker-conteudo {
+  display: inline-flex;
+  gap: 36px;
+  padding-left: 100%;
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  animation: rolar 30s linear infinite;
+}
+
+.ticker-conteudo span.subiu { color: var(--green); }
+.ticker-conteudo span.desceu { color: var(--red); }
+
+@keyframes rolar {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-conteudo { animation: none; padding-left: 24px; }
+}
+
+/* ============================================================
+   DASHBOARD — layout geral
+   ============================================================ */
+.tela-dashboard { min-height: 100vh; padding-bottom: 60px; }
+
+.cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 32px clamp(20px, 5vw, 56px) 8px;
+}
+
+.cabecalho-eyebrow {
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.cabecalho-titulo {
+  font-family: var(--fonte-display);
+  font-weight: 500;
+  font-size: 1.8rem;
+  margin: 6px 0 0;
+}
+
+.botao-atualizar {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 11px 18px;
+  font-family: var(--fonte-corpo);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.botao-atualizar:hover { border-color: var(--gold); color: var(--gold); }
+.botao-atualizar:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.botao-atualizar-icone { display: inline-block; transition: transform 0.5s ease; }
+.botao-atualizar.girando .botao-atualizar-icone { transform: rotate(360deg); }
+
+.conteudo {
+  padding: 20px clamp(20px, 5vw, 56px) 0;
+  display: grid;
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+/* ---- Card hero (valor atual) ---- */
+.card-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.valor-linha {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.valor-cifrao {
+  font-family: var(--fonte-mono);
+  font-size: 1.3rem;
+  color: var(--muted);
+}
+
+.valor-numero {
+  font-family: var(--fonte-display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.valor-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.valor-data {
+  font-family: var(--fonte-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.valor-variacao {
+  font-family: var(--fonte-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+
+.valor-variacao.subiu { color: var(--green); background: rgba(78, 154, 106, 0.12); }
+.valor-variacao.desceu { color: var(--red); background: rgba(184, 92, 74, 0.12); }
+
+/* Linha de pulso — assinatura visual do painel */
+.pulso {
+  flex: 1 1 160px;
+  min-width: 140px;
+  height: 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pulso::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -50%;
+  width: 200%;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.pulso::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.5);
+  animation: pulsar 2.4s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  0%   { left: 0%;   box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.45); }
+  50%  { left: 92%;  box-shadow: 0 0 0 6px rgba(201, 162, 39, 0); }
+  100% { left: 0%;   box-shadow: 0 0 0 0 rgba(201, 162, 39, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulso::after { animation: none; left: 92%; }
+}
+
+/* ---- Grade de estatísticas ---- */
+.grade-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 18px;
+}
+
+.card-stat { padding: 20px; }
+
+.stat-numero {
+  font-family: var(--fonte-mono);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ---- Card do gráfico ---- */
+.card-grafico-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card-grafico-cabecalho .rotulo { margin-bottom: 0; }
+
+.filtro-periodo { display: inline-flex; gap: 6px; }
+
+.filtro-botao {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filtro-botao:hover { color: var(--text); border-color: var(--gold); }
+.filtro-botao.filtro-ativo { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+.filtro-botao:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---- Tabela ledger ---- */
+.tabela-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+.tabela-ledger th {
+  text-align: left;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tabela-ledger td {
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text);
+}
+
+.tabela-ledger tr:last-child td { border-bottom: none; }
+.tabela-ledger td:first-child { color: var(--muted); }
+.tabela-ledger td.subiu { color: var(--green); }
+.tabela-ledger td.desceu { color: var(--red); }
+
+/* ---- Mensagem de status ---- */
+.status-mensagem {
+  text-align: center;
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  min-height: 1.2em;
+  margin-top: 24px;
+}
+
+/* ---- Responsivo ---- */
+@media (max-width: 560px) {
+  .card-hero { flex-direction: column; align-items: flex-start; }
+  .pulso { width: 100%; }
+}

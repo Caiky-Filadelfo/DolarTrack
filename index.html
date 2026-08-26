@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Câmbio — Painel do Dólar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===================== TELA DE LOGIN ===================== -->
+  <section id="tela-login" class="tela-login">
+    <div class="login-card">
+      <span class="login-eyebrow">Câmbio · Painel</span>
+      <h1 class="login-titulo">Como você deseja<br>ser chamado?</h1>
+      <form id="form-login" class="login-form">
+        <input type="text" id="input-nome" class="login-input" placeholder="Seu nome" autocomplete="off" maxlength="40"
+          required>
+        <button type="submit" class="login-botao">
+          <Link:im>Login</Link:im>
+        </button>
+      </form>
+      <p id="login-erro" class="login-erro"></p>
+    </div>
+  </section>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <section id="tela-dashboard" class="tela-dashboard oculto">
+
+    <!-- Fita de cotação (ticker) -->
+    <div class="ticker-fita">
+      <div class="ticker-conteudo" id="ticker-conteudo">
+        <!-- preenchido via JS -->
+      </div>
+    </div>
+
+    <header class="cabecalho">
+      <div>
+        <span class="cabecalho-eyebrow">Câmbio · Painel</span>
+        <h1 class="cabecalho-titulo">Olá, <span id="saudacao-nome">—</span></h1>
+      </div>
+      <button id="botao-atualizar" class="botao-atualizar">
+        <span class="botao-atualizar-icone">↻</span> Atualizar dados
+      </button>
+    </header>
+
+    <main class="conteudo">
+
+      <!-- Card principal: valor atual -->
+      <article class="card card-hero">
+        <div class="card-hero-info">
+          <span class="rotulo">Dólar comercial · venda</span>
+          <div class="valor-linha">
+            <span class="valor-cifrao">R$</span>
+            <span id="valor-atual" class="valor-numero">—</span>
+          </div>
+          <div class="valor-meta">
+            <span id="valor-data" class="valor-data">carregando...</span>
+            <span id="valor-variacao" class="valor-variacao"></span>
+          </div>
+        </div>
+        <div class="pulso" id="pulso"></div>
+      </article>
+
+      <!-- Cards de estatísticas -->
+      <div class="grade-stats">
+        <article class="card card-stat">
+          <span class="rotulo">Mínima do período</span>
+          <span id="stat-minimo" class="stat-numero">—</span>
+        </article>
+        <article class="card card-stat">
+          <span class="rotulo">Máxima do período</span>
+          <span id="stat-maximo" class="stat-numero">—</span>
+        </article>
+        <article class="card card-stat">
+          <span class="rotulo">Média do período</span>
+          <span id="stat-media" class="stat-numero">—</span>
+        </article>
+        <article class="card card-stat">
+          <span class="rotulo">Dias registrados</span>
+          <span id="stat-dias" class="stat-numero">—</span>
+        </article>
+      </div>
+
+      <!-- Gráfico -->
+      <article class="card card-grafico">
+        <div class="card-grafico-cabecalho">
+          <span class="rotulo">Evolução — últimos dias</span>
+          <div class="filtro-periodo" id="filtro-periodo">
+            <button data-dias="7" class="filtro-botao">7d</button>
+            <button data-dias="30" class="filtro-botao filtro-ativo">30d</button>
+            <button data-dias="90" class="filtro-botao">90d</button>
+          </div>
+        </div>
+        <canvas id="grafico-cambio" height="90"></canvas>
+      </article>
+
+      <!-- Tabela tipo livro-razão -->
+      <article class="card card-tabela">
+        <span class="rotulo">Livro de registros</span>
+        <table class="tabela-ledger">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Data</th>
+              <th>Valor</th>
+              <th>Variação</th>
+              <th>Média 7d</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-corpo">
+            <!-- preenchido via JS -->
+          </tbody>
+        </table>
+      </article>
+
+    </main>
+
+    <p id="status-mensagem" class="status-mensagem"></p>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
